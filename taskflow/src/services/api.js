@@ -1,6 +1,7 @@
 import axios from 'axios'
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const BASE_URL =
+  (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api'
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -43,9 +44,12 @@ export const boardsAPI = {
 export const tasksAPI = {
   getByBoard: (boardId) => api.get(`/boards/${boardId}/tasks`),
   create: (boardId, data) => api.post(`/boards/${boardId}/tasks`, data),
-  update: (boardId, taskId, data) => api.put(`/boards/${boardId}/tasks/${taskId}`, data),
-  delete: (boardId, taskId) => api.delete(`/boards/${boardId}/tasks/${taskId}`),
-  reorder: (boardId, data) => api.post(`/boards/${boardId}/tasks/reorder`, data),
+  update: (boardId, taskId, data) =>
+    api.put(`/boards/${boardId}/tasks/${taskId}`, data),
+  delete: (boardId, taskId) =>
+    api.delete(`/boards/${boardId}/tasks/${taskId}`),
+  reorder: (boardId, data) =>
+    api.post(`/boards/${boardId}/tasks/reorder`, data),
 }
 
 export default api
