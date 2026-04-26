@@ -1,0 +1,28 @@
+.container {
+  position: fixed; bottom: 24px; right: 24px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 2000; max-width: 360px;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 12px 14px;
+  box-shadow: var(--shadow-lg); animation: slideInRight 0.25s ease;
+  font-size: 14px;
+}
+@keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.success { border-color: var(--done-border); }
+.success .icon { color: var(--done); }
+.error { border-color: rgba(255,94,94,0.3); }
+.error .icon { color: var(--danger); }
+.warning { border-color: var(--inprogress-border); }
+.warning .icon { color: var(--inprogress); }
+.info { border-color: var(--todo-border); }
+.info .icon { color: var(--todo); }
+.message { flex: 1; color: var(--text-primary); }
+.dismiss {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); display: flex; align-items: center; padding: 2px;
+  border-radius: 4px; transition: color var(--transition);
+}
+.dismiss:hover { color: var(--text-primary); }
